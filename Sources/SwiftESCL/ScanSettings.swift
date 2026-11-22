@@ -183,6 +183,10 @@ public struct ScanSettings {
         
         bodyStr += "\n<pwg:InputSource>\(source.bodyString)</pwg:InputSource>"
         
+        if self.source == .adfDuplex {
+            bodyStr += "\n<scan:Duplex>true</scan:Duplex>"
+        }
+        
         if let intent {
             bodyStr += "\n<scan:Intent>\(intent.rawValue)</scan:Intent>"
         }
