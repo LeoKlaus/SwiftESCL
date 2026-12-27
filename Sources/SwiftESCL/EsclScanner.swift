@@ -186,7 +186,7 @@ open class EsclScanner: Identifiable {
         
         let session = URLSession(configuration: .default, delegate: UnsafeURLSessionDelegate(), delegateQueue: nil)
         
-        var urlRequest = URLRequest(url: url)
+        var urlRequest = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
         
         urlRequest.httpMethod = "POST"
         
@@ -235,7 +235,7 @@ open class EsclScanner: Identifiable {
         
         let session = URLSession(configuration: .default, delegate: UnsafeURLSessionDelegate(), delegateQueue: nil)
         
-        var urlRequest = URLRequest(url: url)
+        var urlRequest = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
         
         urlRequest.httpMethod = method
         
