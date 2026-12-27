@@ -173,6 +173,7 @@ open class EsclScanner: Identifiable {
      - Parameter endpoint: The endpoint to send the request to
      - Parameter body: The body to send with the request, default is `nil`
      */
+    @available(*, deprecated, message: "This method will be removed with the next release. Use sendRequest instead")
     open func sendRequestAndIgnoreResponse(method: String = "GET", endPoint: EsclEndpoint, body: Data? = nil) async throws {
         _ = try await self.sendRequest(method: method, endPoint: endPoint, body: body)
     }
@@ -230,6 +231,7 @@ open class EsclScanner: Identifiable {
      - Parameter body: The body to send with the request, default is `nil`
      - Parameter updateProgress: A function that should be called by the URLSessionDelegate for progress updates
      */
+    @discardableResult
     open func sendRequest(method: String = "GET", endPoint: EsclEndpoint, body: Data? = nil, _ updateProgress: @Sendable @escaping (Progress, NSKeyValueObservedChange<Double>) -> () = { _,_ in }) async throws -> Data {
         let url = self.baseUrl.appendingPathComponent(endPoint.uri)
         
@@ -321,7 +323,7 @@ open class EsclScanner: Identifiable {
      - Parameter jobId: The ID of the scan job
      */
     open func cancelJob(_ jobId: String) async throws {
-        try await self.sendRequestAndIgnoreResponse(endPoint: .scanJob(jobId))
+        try await self.sendRequest(method: "DELETE", endPoint: .scanJob(jobId))
     }
     
     /**
