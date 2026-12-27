@@ -365,6 +365,7 @@ open class EsclScanner: Identifiable {
             } catch ScannerRepresentationError.serviceUnavailable {
                 // My scanner throws a 503 after the first page of multi-page documents, this should catch that
                 if retries < 3 {
+                    retries += 1
                     Self.logger.info("Received a 503 while trying to get next page, trying again in a second...")
                     try await Task.sleep(for: .seconds(1))
                 } else {
